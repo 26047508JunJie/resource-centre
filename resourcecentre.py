@@ -12,11 +12,16 @@ l = [
     ["L002", "ASUS Vivobook", "Yes", ""],
     ["L003", "HP Pavilion Plus 14", "Yes", ""],
 ]
-
+def count_available(items):
+ count = 0 
+ for item in items: 
+   if item[2] == "Yes": 
+    count = count + 1 
+ return count 
 
 def menu():
     x = -1
-    # valid choices are 0 to 4 (0 = Quit)
+    # valid choices are 0 to 5 (0 = Quit)
     while not 0 <= x <= 5:
         print("\n==============================================")
         print("RESOURCE CENTRE SYSTEM:")
@@ -24,6 +29,7 @@ def menu():
         print("2. Display available items")
         print("3. Loan item")
         print("4. Return item")
+        print("5. Show how many items are available")
         print("0. Quit")
         x = int(input("Enter your choice >"))
         if not 0 <= x <= 5:
@@ -90,6 +96,7 @@ def go():
                             i[2] = "No"
                             i[3] = d
                             print("Camera", tag, "loaned out.")
+
             elif t == 2:
                 for i in l:
                     if i[2] == "Yes":
@@ -131,6 +138,10 @@ def go():
             else:
                 print("Invalid item type.")
 
+        elif x == 5:
+            print("Cameras available:", count_available(c))
+            print("Laptops available:", count_available(l))
+
         else:
             print("Invalid choice.")
 
@@ -143,4 +154,5 @@ def tag_unused():
     return "___never___"
 
 
-go()
+if __name__ == "__main__":
+    go()
